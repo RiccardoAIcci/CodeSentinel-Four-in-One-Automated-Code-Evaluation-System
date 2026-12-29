@@ -1,49 +1,30 @@
-# CodeSentinel-Four-in-One-Automated-Code-Evaluation-System
+# CodeSentinel：自动化代码质量评估
 
-## Project Core Advantages (项目核心优势)
+CodeSentinel 是一组批量评估 Python、Java 和 C++ 代码的工具，从功能、结构和可维护性等多个维度给出分数，便于比较不同代码实现或模型生成结果。
 
-The core strength of this code evaluation framework can be summarized as a **"Four-in-One Automated Evaluation System"**. It integrates four key characteristics that make it powerful and unique.
+## 项目动机
 
----
+代码能编译或通过基本测试，只能说明它满足了部分要求。批量比较代码时，还需要看需求是否被正确实现、结构是否清晰，以及异常处理和注释是否合理。CodeSentinel 将这些观察拆成可单独查看的评分维度。
 
-### 1. Comprehensive & Multi-Dimensional 
+## 主要功能
 
-The framework covers **seven crucial dimensions** of code quality: Functionality, Modularity, Simplicity, Standardization, Robustness, Efficiency, and Comment Quality. This scope goes far beyond typical linters or complexity analysis tools, enabling a holistic assessment of code from high-level architecture to low-level implementation details.
+- 按功能性、模块化、简洁性、规范性、鲁棒性、效率和注释质量七个维度评分。
+- 对照任务描述与代码语义，并通过编译、运行或测试收集功能评估信号。
+- 从 JSONL 批量读取样本，按维度输出结果。各维度采用 30 分制，示例结果可在仓库中查看。
 
+## 核心技术
 
----
+- **语义分析**使用 CodeBERT 和余弦相似度比较任务描述与代码表示。
+- **动态评估**运行待评估代码并结合测试结果，Python 路径还可统计覆盖率。
+- **静态分析**结合 Python AST、正则规则、圈复杂度、内聚度和可维护性指数等指标。
 
-### 2. Advanced & In-Depth Methodologies
+## 如何使用
 
-It creatively combines four different levels of analysis techniques, creating a deeply insightful evaluation process:
+[calculate_code](calculate_code) 按评分维度组织独立 Python 脚本，[cal_result](cal_result) 提供对应的 JSONL 评分示例。从仓库根目录运行所选脚本，运行前先核对脚本入口的输入文件名、依赖和输出路径。功能性评估还需要模型依赖及对应语言的运行或编译环境，建议在隔离环境中执行待评估代码。
 
-*   **AI-Powered Semantic Analysis**: Leverages the `CodeBERT` model to understand the *intent* behind the code, assessing if its functionality aligns with the requirements. This marks a leap from "syntactically correct" to "semantically correct."
-*   **Dynamic Execution & Testing**: Verifies code correctness by actually running it in a secure sandbox with auto-generated unit tests. This serves as a "gold standard" for functional validation.
-*   **Classic Software Metrics**: Integrates battle-tested software engineering metrics like Modularity (Coupling & Cohesion), Cyclomatic Complexity (CC), and Maintainability Index (MI), ensuring the evaluation is grounded in established principles.
-*   **Static Rule-Based Scanning**: Efficiently checks for adherence to language-specific best practices and common standards through pattern matching.
+下面保留各指标的详细计算方法，方便对照评分结果。
 
----
-
-### 3. Quantitative & Objective Results 
-
-One of its most significant highlights is the ability to distill complex code quality issues into a clear **30-point score** for each dimension. This makes code quality tangible, comparable, and trackable, providing objective data for developers to improve their code or for assessing the capabilities of different code generation models.
-
----
-
-### 4. Automated & Extensible Workflow 
-
-The entire evaluation process is designed as an automated pipeline of scripts that can batch-process code submissions. This allows for seamless integration into Continuous Integration (CI) workflows or large-scale model evaluation systems. Furthermore, the project has a clean, modular structure where each dimension is a self-contained component, making it highly **extensible** for adding new evaluation dimensions in the future.
-
-## A automated Code Evaluation Framework 
-
-## Introduction
-
-This project provides a comprehensive framework for automatically evaluating code quality across seven key dimensions. By leveraging a combination of static and dynamic analysis techniques, including AI-based semantic analysis and traditional software metrics, the framework offers a multi-faceted and in-depth assessment of source code written in Python, Java, and C++. Each dimension is scored on a 30-point scale, providing a quantitative measure of code quality.
-
-
----
-
-## Evaluation Dimensions 
+## Evaluation Dimensions
 
 The framework evaluates code based on the following seven dimensions:
 
@@ -168,4 +149,4 @@ This dimension evaluates the quality and relevance of the code's comments.
 
 *   **Final Score (最终得分):**
     The final score is a weighted average of the CIC and CLS scores, mapped to a 30-point scale.
-    `Score = (CIC * 0.7 + CLS * 0.3) * 30` 
+    `Score = (CIC * 0.7 + CLS * 0.3) * 30`
